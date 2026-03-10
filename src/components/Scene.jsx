@@ -31,14 +31,18 @@ function SceneContent({ config, rotationY, onPartClick, onLoaded }) {
         minDistance={2}
         maxDistance={6}
       />
-      <Environment preset="studio" intensity={1.4} />
+      <Environment
+        files="/textures/studio.hdr"
+        background={true}
+        intensity={1.8}
+      />
     </>
   )
 }
 
 export function Scene({ config, rotationY, onPartClick, onLoaded }) {
   return (
-    <div style={{ width: '100%', height: '100%', background: 'linear-gradient(180deg, #1a1b1e 0%, #25262a 50%, #1e1f23 100%)' }}>
+    <div style={{ width: '100%', height: '100%', background: 'linear-gradient(180deg,rgb(219, 223, 238) 0%,rgb(198, 209, 252) 50%,rgb(196, 205, 238) 100%)' }}>
       <Canvas
         shadows
         camera={{ position: [0, 0, 3], fov: 45 }}
