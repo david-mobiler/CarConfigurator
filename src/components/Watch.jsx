@@ -1,9 +1,9 @@
 import { useRef, useMemo, useEffect } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
-import { useFBX } from '@react-three/drei'
+import { useGLTF } from '@react-three/drei'
 import * as THREE from 'three'
 
-const WATCH_URL = '/models/watch.fbx'
+const MODEL_URL = '/models/model.glb'
 
 function applyColorToMaterial(material, color) {
   if (!material) return
@@ -32,22 +32,15 @@ function colorizeAllParts(scene, config) {
 export function Watch({ config, rotationY = 0, onPartHover, onPartClick, onLoaded }) {
   const groupRef = useRef(null)
   const lastPartRef = useRef(null)
-  let fbx
-
-  try {
-    fbx = useFBX(WATCH_URL)
-  } catch (e) {
-    console.warn('useFBX failed, FBX may not be in public/models/watch.fbx', e)
-    return null
-  }
+  const { scene: gltfScene } = useGLTF(MODEL_URL)
 
   useEffect(() => {
-    if (fbx && onLoaded) onLoaded()
-  }, [fbx, onLoaded])
+    if (gltfScene && onLoaded) onLoaded()
+  }, [gltfScene, onLoaded])
 
   const scene = useMemo(() => {
-    if (!fbx) return null
-    const clone = fbx.clone()
+    if (!gltfScene) return null
+    const clone = gltfScene.clone()
     clone.traverse((c) => {
       if (c.isMesh && c.material) {
         if (!Array.isArray(c.material)) {
@@ -58,7 +51,7 @@ export function Watch({ config, rotationY = 0, onPartHover, onPartClick, onLoade
       }
     })
     return clone
-  }, [fbx])
+  }, [gltfScene])
 
   // Apply colors to all parts whenever config.partColors changes
   useMemo(() => {
@@ -116,7 +109,7 @@ export function Watch({ config, rotationY = 0, onPartHover, onPartClick, onLoade
     <group
       ref={groupRef}
       rotation={[0, rotationY, 0]}
-      scale={0.02}
+      scale={3}
       onPointerDown={handlePointerDown}
     >
       <primitive object={scene} />
