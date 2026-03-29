@@ -7,13 +7,14 @@ export function LoadingPage({ loaded }) {
 
   useEffect(() => {
     if (!barRef.current) return
-    gsap.to(barRef.current, {
+    const tween = gsap.to(barRef.current, {
       scaleX: 1,
       duration: 1.8,
       ease: 'power2.inOut',
       repeat: -1,
       yoyo: true,
     })
+    return () => tween.kill()
   }, [])
 
   useEffect(() => {

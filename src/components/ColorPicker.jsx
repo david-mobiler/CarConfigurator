@@ -138,7 +138,7 @@ export function ColorPicker({ value, onChange }) {
           width: '100%',
           aspectRatio: '1',
           borderRadius: 8,
-          background: `linear-gradient(to top, #000, ${hueColor}), linear-gradient(to right, #fff, transparent)`,
+          background: `linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, ${hueColor})`,
           cursor: 'crosshair',
         }}
         onPointerDown={(e) => {

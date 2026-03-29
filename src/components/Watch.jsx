@@ -145,7 +145,7 @@ export function Watch({ config, rotationY = 0, onPartHover, onPartClick, onLoade
   }, [gltfScene, pbrTextures])
 
   // Apply colors to all parts whenever config.partColors changes
-  useMemo(() => {
+  useEffect(() => {
     if (scene && config) colorizeAllParts(scene, config)
   }, [scene, config?.partColors])
 
@@ -200,13 +200,23 @@ export function Watch({ config, rotationY = 0, onPartHover, onPartClick, onLoade
   // Click fallback: when pointer goes down then up over the watch, open panel for hovered part
   const { gl } = useThree()
   const pointerDownPartRef = useRef(null)
+  const pointerDownPosRef = useRef({ x: 0, y: 0 })
+  const CLICK_THRESHOLD = 5 // px — ignore clicks that moved more than this (orbit drag)
   useEffect(() => {
     if (!onPartClick) return
     const el = gl.domElement
-    const onDown = () => {
+    const onDown = (e) => {
       pointerDownPartRef.current = lastPartRef.current
+      pointerDownPosRef.current = { x: e.clientX, y: e.clientY }
     }
-    const onUp = () => {
+    const onUp = (e) => {
+      const dx = e.clientX - pointerDownPosRef.current.x
+      const dy = e.clientY - pointerDownPosRef.current.y
+      const dist = Math.sqrt(dx * dx + dy * dy)
+      if (dist > CLICK_THRESHOLD) {
+        pointerDownPartRef.current = null
+        return
+      }
       if (pointerDownPartRef.current != null && isSelectableMeshName(pointerDownPartRef.current)) {
         onPartClick(pointerDownPartRef.current)
         pointerDownPartRef.current = null
