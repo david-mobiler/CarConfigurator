@@ -33,19 +33,12 @@ export function ConfiguratorUI({ config, onConfigChange, colorPanelPart, popupPo
         onCloseColorPanel()
       }
     }
-    const handlePointerUpInPanel = (e) => {
-      if (popupRef.current && popupRef.current.contains(e.target)) {
-        onCloseColorPanel()
-      }
-    }
     const t = setTimeout(() => {
       document.addEventListener('pointerdown', handleClickOutside)
-      document.addEventListener('pointerup', handlePointerUpInPanel)
     }, 0)
     return () => {
       clearTimeout(t)
       document.removeEventListener('pointerdown', handleClickOutside)
-      document.removeEventListener('pointerup', handlePointerUpInPanel)
     }
   }, [colorPanelPart, onCloseColorPanel])
 
