@@ -146,9 +146,6 @@ export function ColorPicker({ value, onChange }) {
           setDragging('sv')
           updateFromSv(e.clientX, e.clientY)
         }}
-        onPointerMove={(e) => {
-          if (e.buttons === 0) updateFromSv(e.clientX, e.clientY)
-        }}
       >
         <div
           style={{
@@ -212,9 +209,6 @@ export function ColorPicker({ value, onChange }) {
             e.preventDefault()
             setDragging('hue')
             updateFromHue(e.clientX)
-          }}
-          onPointerMove={(e) => {
-            if (e.buttons === 0) updateFromHue(e.clientX)
           }}
         >
           <div
